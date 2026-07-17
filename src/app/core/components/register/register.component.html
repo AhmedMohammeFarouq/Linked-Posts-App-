@@ -1,0 +1,236 @@
+<section
+  class="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-100 via-blue-50 to-gray-200 overflow-hidden"
+>
+  <!-- Card -->
+  <div
+    class="relative w-full max-w-md bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl p-8 animate-fadeInUp transition-all duration-700"
+  >
+    <!-- Tabs -->
+    <div class="flex bg-gray-200/70 rounded-2xl p-1 mb-8">
+      <button
+        routerLink="/login"
+        class="w-1/2 py-2 text-sm font-semibold text-gray-600 hover:text-blue-900 transition"
+      >
+        Login
+      </button>
+
+      <button
+        routerLink="/register"
+        class="w-1/2 py-2 text-sm font-semibold rounded-xl bg-white shadow text-blue-900 transition"
+      >
+        Register
+      </button>
+    </div>
+
+    <!-- Title -->
+    <h2 class="text-2xl font-bold text-gray-800 mb-1">Create a new account</h2>
+    <p class="text-sm text-gray-500 mb-6">It is quick and easy.</p>
+    <form [formGroup]="registerForm" class="space-y-4" (ngSubmit)="onSubmit()">
+      <!-- Full Name -->
+      <div class="mb-4 group">
+        <div
+          class="bg-gray-100 rounded-2xl px-2 py-1 border border-transparent focus-within:border-blue-500 focus-within:bg-white transition-all duration-300"
+        >
+          <input
+            formControlName="name"
+            type="text"
+            placeholder="Full name"
+            class="bg-transparent outline-none focus:outline-none focus:ring-0 border-none w-full text-sm text-gray-700 placeholder-gray-400"
+          />
+        </div>
+        @if (registerForm.get('name')?.errors && registerForm.get('name')?.touched) {
+          <div
+            class="p-1 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft"
+            role="alert"
+          >
+            @if (registerForm.get('name')?.errors?.['required']) {
+              <p>The input required</p>
+            } @else if (registerForm.get('name')?.errors?.['minlength']) {
+              <p>the min length is 3</p>
+            } @else if (registerForm.get('name')?.errors?.['maxlength']) {
+              <p>the max length is 20</p>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Username -->
+      <div class="mb-4 group">
+        <div
+          class="flex items-center bg-gray-100 rounded-2xl px-2 py-1 border border-transparent focus-within:border-blue-500 focus-within:bg-white transition-all duration-300"
+        >
+          <input
+            formControlName="username"
+            type="text"
+            placeholder="Username"
+            class="bg-transparent outline-none focus:outline-none focus:ring-0 border-none w-full text-sm text-gray-700 placeholder-gray-400"
+          />
+        </div>
+        @if (registerForm.get('username')?.errors && registerForm.get('username')?.touched) {
+          <div
+            class="p-1 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft"
+            role="alert"
+          >
+            @if (registerForm.get('username')?.errors?.['required']) {
+              <p>The input required</p>
+            } @else if (registerForm.get('username')?.errors?.['pattern']) {
+              <p>The username must contain only letters and numbers</p>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Email -->
+      <div class="mb-4 group">
+        <div
+          class="flex items-center bg-gray-100 rounded-2xl px-2 py-1 border border-transparent focus-within:border-blue-500 focus-within:bg-white transition-all duration-300"
+        >
+          <input
+            formControlName="email"
+            type="email"
+            placeholder="Email address"
+            class="bg-transparent outline-none focus:outline-none focus:ring-0 border-none w-full text-sm text-gray-700 placeholder-gray-400"
+          />
+        </div>
+        @if (registerForm.get('email')?.errors && registerForm.get('email')?.touched) {
+          <div
+            class="p-1 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft"
+            role="alert"
+          >
+            @if (registerForm.get('email')?.errors?.['required']) {
+              <p>The input required</p>
+            } @else if (registerForm.get('email')?.errors?.['email']) {
+              <p>Please enter a valid email</p>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Gender -->
+      <div class="mb-4 group">
+        <div
+          class="bg-gray-100 rounded-2xl px-2 py-1 border border-transparent focus-within:border-blue-500 focus-within:bg-white transition-all duration-300"
+        >
+          <select
+            formControlName="gender"
+            aria-label="Select gender"
+            id="gender"
+            class="w-full bg-transparent outline-none focus:outline-none focus:ring-0 border-none text-sm text-gray-600"
+          >
+            <option value="" disabled selected hidden>Select gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+        @if (registerForm.get('gender')?.errors && registerForm.get('gender')?.touched) {
+          <div
+            class="p-1 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft"
+            role="alert"
+          >
+            @if (registerForm.get('gender')?.errors?.['required']) {
+              <p>The input required</p>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Date -->
+      <div class="mb-4 group">
+        <div
+          class="bg-gray-100 rounded-2xl px-2 py-1 border border-transparent focus-within:border-blue-500 focus-within:bg-white transition-all duration-300"
+        >
+          <input
+            formControlName="dateOfBirth"
+            placeholder="Birth Date"
+            type="date"
+            class="w-full bg-transparent focus:outline-none focus:ring-0 border-none outline-none text-sm text-gray-600"
+          />
+        </div>
+        @if (registerForm.get('dateOfBirth')?.errors && registerForm.get('dateOfBirth')?.touched) {
+          <div
+            class="p-1 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft"
+            role="alert"
+          >
+            @if (registerForm.get('dateOfBirth')?.errors?.['required']) {
+              <p>The input required</p>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Password -->
+      <div class="mb-4 group">
+        <div
+          class="flex items-center bg-gray-100 rounded-2xl px-2 py-1 border border-transparent focus-within:border-blue-500 focus-within:bg-white transition-all duration-300"
+        >
+          <input
+            formControlName="password"
+            type="password"
+            placeholder="Password"
+            class="bg-transparent outline-none focus:outline-none focus:ring-0 border-none w-full text-sm text-gray-700 placeholder-gray-400"
+          />
+        </div>
+        @if (registerForm.get('password')?.errors && registerForm.get('password')?.touched) {
+          <div
+            class="p-1 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft"
+            role="alert"
+          >
+            @if (registerForm.get('password')?.errors?.['required']) {
+              <p>The input required</p>
+            } @else if (registerForm.get('password')?.errors?.['pattern']) {
+              <p>
+                Password must start with an uppercase letter followed by 7 to 20 lowercase letters
+                or digits.
+              </p>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="mb-6 group">
+        <div
+          class="flex items-center bg-gray-100 rounded-2xl px-2 py-1 border border-transparent focus-within:border-blue-500 focus-within:bg-white transition-all duration-300"
+        >
+          <input
+            formControlName="rePassword"
+            type="password"
+            placeholder="Confirm password"
+            class="bg-transparent outline-none border-none focus:outline-none focus:ring-0 border-none w-full text-sm text-gray-700 placeholder-gray-400"
+          />
+        </div>
+        @if (registerForm.get('rePassword')?.errors && registerForm.get('rePassword')?.touched) {
+          <div
+            class="p-1 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft"
+            role="alert"
+          >
+            @if (registerForm.get('rePassword')?.errors?.['required']) {
+              <p>The input required</p>
+            } @else if (registerForm.get('rePassword')?.errors?.['notmatch']) {
+              <p>rePassword dont Match the Password</p>
+            }
+          </div>
+        }
+      </div>
+      <button
+        [disabled]="registerForm.invalid"
+        type="submit"
+        class="w-full bg-gradient-to-r from-blue-800 to-blue-600 hover:from-blue-700 hover:to-blue-500 transition-all duration-300 text-white font-semibold py-3 rounded-2xl shadow-lg hover:shadow-xl active:scale-95 transform"
+      >
+        @if (this.isLogin()) {
+          <span><i class="fa-solid fa-spinner fa-spin-pulse"></i></span>
+        } @else {
+          <span>Create New Account</span>
+        }
+      </button>
+      @if (errMsg()) {
+        <div
+          class="p-1 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft"
+          role="alert"
+        >
+          <p>{{ errMsg() }}</p>
+        </div>
+      }
+    </form>
+  </div>
+</section>

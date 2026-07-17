@@ -1,0 +1,148 @@
+<section
+  class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-100 via-gray-100 to-blue-200 overflow-hidden"
+>
+  <!-- Animated Background Blur Circle -->
+  <div
+    class="absolute w-96 h-96 bg-blue-400 opacity-20 rounded-full blur-3xl animate-pulse -top-20 -left-20"
+  ></div>
+  <div
+    class="absolute w-96 h-96 bg-purple-400 opacity-20 rounded-full blur-3xl animate-pulse bottom-0 right-0"
+  ></div>
+
+  <!-- Card -->
+  <div
+    class="relative w-full max-w-md bg-white/70 backdrop-blur-xl rounded-3xl shadow-2xl p-8 transition-all duration-700 animate-fadeInUp"
+  >
+    <!-- Tabs -->
+    <div class="flex bg-gray-200/70 rounded-2xl p-1 mb-8">
+      <button
+        routerLink="/login"
+        class="w-1/2 py-2 text-sm font-semibold rounded-xl bg-white shadow text-blue-900 transition-all duration-300"
+      >
+        Login
+      </button>
+
+      <button
+        routerLink="/register"
+        class="w-1/2 py-2 text-sm font-semibold text-gray-600 hover:text-blue-900 transition-all duration-300"
+      >
+        Register
+      </button>
+    </div>
+
+    <!-- Title -->
+    <h2 class="text-2xl font-bold text-gray-800 mb-1 tracking-wide">Welcome Back 👋</h2>
+    <p class="text-sm text-gray-500 mb-8">Log in and continue your social journey.</p>
+    <form  [formGroup]="loginForm" class="space-y-4" (ngSubmit)="onSubmit()">
+<!-- Email -->
+      <div class="mb-4 group">
+        <div
+          class="flex items-center bg-gray-100 rounded-2xl px-2 py-1 border border-transparent focus-within:border-blue-500 focus-within:bg-white transition-all duration-300"
+        >
+                  <svg
+            class="w-5 h-5 text-gray-400 mr-3 group-focus-within:text-blue-600 transition"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M5.121 17.804A9 9 0 1118.364 4.56M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+            />
+          </svg>
+          <input
+            formControlName="email"
+            type="email"
+            placeholder="Email address"
+            class="bg-transparent outline-none focus:outline-none focus:ring-0 border-none w-full text-sm text-gray-700 placeholder-gray-400"
+          />
+        </div>
+        @if (loginForm.get('email')?.errors && loginForm.get('email')?.touched) {
+          <div
+            class="p-1 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft"
+            role="alert"
+          >
+            @if (loginForm.get('email')?.errors?.['required']) {
+              <p>The input required</p>
+            } @else if (loginForm.get('email')?.errors?.['email']) {
+              <p>Please enter a valid email</p>
+            }
+          </div>
+        }
+      </div>
+
+
+      <!-- Password -->
+      <div class="mb-4 group">
+        <div
+          class="flex items-center bg-gray-100 rounded-2xl px-2 py-1 border border-transparent focus-within:border-blue-500 focus-within:bg-white transition-all duration-300"
+        >
+                  <svg
+            class="w-5 h-5 text-gray-400 mr-3 group-focus-within:text-blue-600 transition"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2h-1V9a5 5 0 10-10 0v2H6a2 2 0 00-2 2v6a2 2 0 002 2z"
+            />
+          </svg>
+          <input
+            formControlName="password"
+            type="password"
+            placeholder="Password"
+            class="bg-transparent outline-none focus:outline-none focus:ring-0 border-none w-full text-sm text-gray-700 placeholder-gray-400"
+          />
+        </div>
+        @if (loginForm.get('password')?.errors && loginForm.get('password')?.touched) {
+          <div
+            class="p-1 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft"
+            role="alert"
+          >
+            @if (loginForm.get('password')?.errors?.['required']) {
+              <p>The input required</p>
+            }
+          </div>
+        }
+      </div>
+
+      <button
+
+        type="submit"
+        class="w-full bg-gradient-to-r from-blue-800 to-blue-600 hover:from-blue-700 hover:to-blue-500 transition-all duration-300 text-white font-semibold py-3 rounded-2xl shadow-lg hover:shadow-xl active:scale-95 transform"
+      >
+        @if (this.isLogin()) {
+          <span><i class="fa-solid fa-spinner fa-spin-pulse"></i></span>
+        } @else {
+          <span>Login</span>
+        }
+      </button>
+      @if (errMsg()) {
+        <div
+          class="p-1 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft"
+          role="alert"
+        >
+          <p>{{ errMsg() }}</p>
+        </div>
+      }
+    <!-- Forgot -->
+    <p
+      class="text-center mt-5 text-sm text-blue-700 hover:text-blue-900 hover:underline transition cursor-pointer"
+    >
+      <a>Forgot password?</a>
+    </p>
+    </form>
+
+    <!-- Button -->
+
+
+
+
+  </div>
+</section>
+   <!-- [disabled]="loginForm.invalid" -->

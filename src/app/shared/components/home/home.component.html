@@ -1,0 +1,18 @@
+<section class="min-h-screen bg-gray-200/70">
+  <app-navbar></app-navbar>
+  <section class="max-w-screen-xl md:mt-13 mt-10 px-1 mx-auto py-4 grid grid-cols-12 gap-3">
+    <div class="lg:col-span-3 col-span-12">
+      <div class="sticky top-24 rounded-xl shadow">
+        <app-sidebar></app-sidebar>
+      </div>
+    </div>
+    <div class="lg:col-span-6 col-span-12 sticky relative">
+      <router-outlet></router-outlet>
+    </div>
+    <div class="lg:col-span-3 hidden lg:block">
+      <div class="sticky top-24 rounded-xl shadow">
+        <app-friends></app-friends>
+      </div>
+    </div>
+  </section>
+</section>

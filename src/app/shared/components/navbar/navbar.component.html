@@ -1,0 +1,125 @@
+<nav class="bg-neutral-primary fixed w-full z-20 top-0 start-0 border-b border-default">
+  <div class="max-w-screen-xl flex flex-row items-center justify-between mx-auto p-2">
+    <a
+      class="hidden md:inline-block flex items-center space-x-3 rtl:space-x-reverse cursor-pointer"
+    >
+      <img src="images/logo.png" class="h-7" alt="Posts linking Logo" />
+    </a>
+    <a
+      class="inline-block md:hidden flex items-center space-x-3 rtl:space-x-reverse cursor-pointer"
+    >
+      <img src="images/icon.png" class="h-7" alt="Posts linking Logo" />
+    </a>
+
+    <div
+      class="items-center justify-between p-1 rounded-full border border-gray-300 bg-gray-100 md:flex md:w-auto md:order-1"
+    >
+      <ul
+        class="font-medium flex md:p-0 flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0"
+      >
+        <li
+          [routerLink]="['feed']"
+          routerLinkActive="text-sky-600 bg-white rounded-full md:bg-white rounded-1 md:text-sky-600"
+        >
+          <a
+            class="block py-1 px-3 text-sm rounded-full hover:bg-white md:hover:bg-white md:border-0 cursor-pointer md:hover:text-sky-600 md:p-2 md:dark:hover:bg-white"
+            aria-current="page"
+            ><i class="fa-regular fa-house md:me-1"></i>
+            <span class="hidden md:inline-block">Feed</span>
+          </a>
+        </li>
+        <li
+          routerLinkActive="text-sky-600 bg-white rounded-full md:bg-white rounded-1 md:text-sky-600"
+          [routerLink]="['profile']"
+        >
+          <a
+            class="block py-1 px-3 text-sm rounded-full hover:bg-white md:hover:bg-white md:border-0 cursor-pointer md:hover:text-sky-600 md:p-2 md:dark:hover:bg-white"
+            ><i class="fa-regular fa-user md:me-1"></i
+            ><span class="hidden md:inline-block">Profile</span></a
+          >
+        </li>
+        <li
+          [routerLink]="['notifications']"
+          routerLinkActive="text-sky-600 bg-white rounded-full md:bg-white rounded-1 md:text-sky-600"
+        >
+          <a
+            class="block py-1 px-3 text-sm rounded-full hover:bg-white md:hover:bg-white md:border-0 cursor-pointer md:hover:text-sky-600 md:p-2 md:dark:hover:bg-white"
+            ><i class="fa-regular fa-message md:me-1"></i
+            ><span class="hidden md:inline-block">Notifications</span></a
+          >
+        </li>
+      </ul>
+    </div>
+
+    <div class="flex items-center md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse ">
+      <button
+        type="button"
+        class="flex text-sm bg-neutral-primary rounded-full md:me-0 focus:ring-4 focus:ring-neutral-tertiary"
+        id="user-menu-button"
+        aria-expanded="false"
+        data-dropdown-toggle="user-dropdown"
+        data-dropdown-placement="bottom"
+      >
+        <span class="sr-only cursor-pointer">Open user menu</span>
+
+        <img class="w-8 h-8 rounded-full cursor-pointer " [src]="userData()?.user?.photo" alt="user photo" />
+        <p class="md:flex hidden items-center md:ms-1 text-sm font-medium cursor-pointer">
+          {{ userData()?.user?.name?.split(' ').slice(0, 2).join(' ') }}....
+          <i class="fa-solid fa-bars"></i>
+        </p>
+      </button>
+      <!-- Dropdown menu -->
+      <div
+        class="z-50 hidden bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-44"
+        id="user-dropdown"
+      >
+        <div class="px-4 py-3 text-sm border-b border-default cursor-pointer">
+          <span class="block text-heading font-medium">{{ userData()?.user?.name }}</span>
+          <span class="block text-body truncate">{{ userData()?.user?.email }}</span>
+        </div>
+        <ul class="p-2 text-sm text-body font-medium" aria-labelledby="user-menu-button">
+          <li>
+            <a
+              href="#"
+              class="inline-flex items-center w-full p-2 cursor-pointer hover:bg-neutral-tertiary-medium hover:text-sky-500 rounded"
+            >
+              <i class="fa-regular fa-user me-1"></i>Profile</a
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              class="inline-flex items-center w-full cursor-pointer p-2 hover:bg-neutral-tertiary-medium hover:text-sky-500 rounded"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-settings me-1"
+                aria-hidden="true"
+              >
+                <path
+                  d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+                ></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              Settings</a
+            >
+          </li>
+          <li>
+            <a
+              class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium cursor-pointer rounded text-red-500"
+              (click)="logout()"
+              >Log out</a
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
